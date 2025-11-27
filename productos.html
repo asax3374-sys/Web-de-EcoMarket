@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BioVida | Catálogo Completo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <img src="imagen/logo-Photoroom.png" alt="Logo BioVida Orgánica" height="60" class="me-2">
+                <span>BioVida</span>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="productos.html">Productos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+                    
+                    <li class="nav-item ms-3 position-relative">
+                        <a class="btn btn-outline-success border-0" href="#" onclick="mostrarCesta()">
+                            <i class="bi bi-cart3 fs-5"></i>
+                            <span id="carrito-contador" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="display:none;">
+                                0
+                            </span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="container-fluid py-5 mb-5 text-white text-center" style="background: linear-gradient(rgba(46, 77, 54, 0.7), rgba(46, 77, 54, 0.7)), url('https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=1200&q=80') no-repeat center center/cover;">
+        <div class="container py-3">
+            <h1 class="display-5 fw-bold">Catálogo de Temporada</h1>
+            <p class="lead fst-italic">Lo mejor de la tierra, seleccionado para ti hoy.</p>
+        </div>
+    </header>
+
+    <div class="container my-5">
+        <h4 class="text-center text-muted mb-4">Explora nuestras categorías</h4>
+        
+        <div class="text-center mb-5" id="filter-buttons">
+            <button class="btn btn-outline-success me-2 active rounded-pill px-4" onclick="filterProducts('Todo', this)" data-filter="Todo">Todo</button>
+            <button class="btn btn-outline-success me-2 rounded-pill px-4" onclick="filterProducts('Frutas', this)" data-filter="Frutas">Frutas</button>
+            <button class="btn btn-outline-success me-2 rounded-pill px-4" onclick="filterProducts('Verduras', this)" data-filter="Verduras">Verduras</button>
+            <button class="btn btn-outline-success rounded-pill px-4" onclick="filterProducts('Lácteos', this)" data-filter="Lácteos">Lácteos</button>
+        </div>
+        
+        <div class="row g-4">
+            
+            <div class="col-lg-3 col-md-4 col-sm-6 product-item" data-category="Verduras">
+                <div class="card product-card h-100 p-3">
+                    <img src="imagen/Zanahoria.jpg" 
+                         class="card-img-top rounded" 
+                         alt="Zanahorias"
+                         onclick="verDetalles('Zanahorias Baby', '$2.00 / atado', 'Zanahorias pequeñas y dulces, perfectas para snacks y jugos. Cosechadas frescas del día.', this.src)">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Zanahorias Baby</h5>
+                        <p class="card-text fw-bold text-success">$2.00 / atado</p>
+                        <button class="btn btn-organic w-100" onclick="agregarAlCarrito('Zanahorias Baby')">Añadir al carrito</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-4 col-sm-6 product-item" data-category="Lácteos">
+                <div class="card product-card h-100 p-3">
+                    <img src="imagen/CalidadHuevo.png" 
+                         class="card-img-top rounded" 
+                         alt="Huevos"
+                         onclick="verDetalles('Huevos de Campo', '$5.00 / docena', 'Huevos de gallinas libres de jaula, alimentadas orgánicamente. Yemas de color intenso.', this.src)">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Huevos de Campo</h5>
+                        <p class="card-text fw-bold text-success">$5.00 / docena</p>
+                        <button class="btn btn-organic w-100" onclick="agregarAlCarrito('Huevos de Campo')">Añadir al carrito</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-4 col-sm-6 product-item" data-category="Verduras">
+                <div class="card product-card h-100 p-3">
+                    <img src="imagen/lechuga.webp" 
+                         class="card-img-top rounded" 
+                         alt="Lechuga"
+                         onclick="verDetalles('Lechuga Hidropónica', '$1.50 / unidad', 'Lechuga cultivada en agua, muy limpia, sin tierra y extremadamente crujiente y fresca.', this.src)">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Lechuga Hidropónica</h5>
+                        <p class="card-text fw-bold text-success">$1.50 / unidad</p>
+                        <button class="btn btn-organic w-100" onclick="agregarAlCarrito('Lechuga Hidropónica')">Añadir al carrito</button>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="col-lg-3 col-md-4 col-sm-6 product-item" data-category="Verduras">
+                <div class="card product-card h-100 p-3">
+                    <img src="imagen/tomate.avif" 
+                         class="card-img-top rounded" 
+                         alt="Tomates"
+                         onclick="verDetalles('Tomates Cherry Orgánicos', '$3.50 / caja', 'Dulces y pequeños, ideales para ensaladas y snacks. Cultivados al sol.', this.src)">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Tomates Cherry Orgánicos</h5>
+                        <p class="card-text fw-bold text-success">$3.50 / caja</p>
+                        <button class="btn btn-organic w-100" onclick="agregarAlCarrito('Tomates Cherry Orgánicos')">Añadir al carrito</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-4 col-sm-6 product-item" data-category="Otros">
+                <div class="card product-card h-100 p-3">
+                    <img src="imagen/miel pura.jpg" 
+                         class="card-img-top rounded" 
+                         alt="Miel"
+                         onclick="verDetalles('Miel Pura de Abeto', '$15.00 / frasco', 'Miel oscura y resinosa, cosechada en bosques de abetos. Ideal para infusiones.', this.src)">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Miel Pura de Abeto</h5>
+                        <p class="card-text fw-bold text-success">$15.00 / frasco</p>
+                        <button class="btn btn-organic w-100" onclick="agregarAlCarrito('Miel Pura de Abeto')">Añadir al carrito</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-4 col-sm-6 product-item" data-category="Frutas">
+                <div class="card product-card h-100 p-3">
+                    <img src="imagen/platano.webp" 
+                         class="card-img-top rounded" 
+                         alt="Plátanos"
+                         onclick="verDetalles('Plátanos de Seda', '$1.80 / kg', 'Plátanos pequeños y cremosos, orgánicos y llenos de potasio. Perfectos para bebés.', this.src)">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Plátanos de Seda</h5>
+                        <p class="card-text fw-bold text-success">$1.80 / kg</p>
+                        <button class="btn btn-organic w-100" onclick="agregarAlCarrito('Plátanos de Seda')">Añadir al carrito</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-4 col-sm-6 product-item" data-category="Verduras">
+                <div class="card product-card h-100 p-3">
+                    <img src="imagen/papas nativas.jpg" 
+                         class="card-img-top rounded" 
+                         alt="Papas Nativas"
+                         onclick="verDetalles('Papas Nativas Andinas', '$4.00 / kg', 'Variedad ancestral de papas andinas. Sabores únicos y colores vibrantes (morado, azul).', this.src)">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Papas Nativas Andinas</h5>
+                        <p class="card-text fw-bold text-success">$4.00 / kg</p>
+                        <button class="btn btn-organic w-100" onclick="agregarAlCarrito('Papas Nativas Andinas')">Añadir al carrito</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-4 col-sm-6 product-item" data-category="Lácteos">
+                <div class="card product-card h-100 p-3">
+                    <img src="imagen/queso de cabra.jpg" 
+                         class="card-img-top rounded" 
+                         alt="Queso Fresco"
+                         onclick="verDetalles('Queso Fresco de Cabra', '$8.50 / unidad', 'Queso suave y cremoso de leche fresca de cabra. Sin preservantes.', this.src)">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Queso Fresco de Cabra</h5>
+                        <p class="card-text fw-bold text-success">$8.50 / unidad</p>
+                        <button class="btn btn-organic w-100" onclick="agregarAlCarrito('Queso Fresco de Cabra')">Añadir al carrito</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-4 col-sm-6 product-item" data-category="Verduras">
+                <div class="card product-card h-100 p-3">
+                    <img src="imagen/maiz morado.jpg" 
+                         class="card-img-top rounded" 
+                         alt="Maíz Morado"
+                         onclick="verDetalles('Maíz Morado Peruano', '$2.50 / bolsa', 'El ingrediente esencial para la chicha morada. Alto en antioxidantes.', this.src)">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Maíz Morado Peruano</h5>
+                        <p class="card-text fw-bold text-success">$2.50 / bolsa</p>
+                        <button class="btn btn-organic w-100" onclick="agregarAlCarrito('Maíz Morado Peruano')">Añadir al carrito</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-4 col-sm-6 product-item" data-category="Frutas">
+                <div class="card product-card h-100 p-3">
+                    <img src="imagen/mango.jpg" 
+                         class="card-img-top rounded" 
+                         alt="Mango"
+                         onclick="verDetalles('Mango Haden Orgánico', '$3.00 / unidad', 'Mango de pulpa dulce y fibrosa. Cosechado a mano en su punto óptimo.', this.src)">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Mango Haden Orgánico</h5>
+                        <p class="card-text fw-bold text-success">$3.00 / unidad</p>
+                        <button class="btn btn-organic w-100" onclick="agregarAlCarrito('Mango Haden Orgánico')">Añadir al carrito</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-4 col-sm-6 product-item" data-category="Verduras">
+                <div class="card product-card h-100 p-3">
+                    <img src="imagen/aji amarillo.webp" 
+                         class="card-img-top rounded" 
+                         alt="Ají"
+                         onclick="verDetalles('Ají Amarillo Fresco', '$1.50 / 100g', 'Ají peruano esencial, con picante moderado y gran aroma. Ideal para salsas.', this.src)">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Ají Amarillo Fresco</h5>
+                        <p class="card-text fw-bold text-success">$1.50 / 100g</p>
+                        <button class="btn btn-organic w-100" onclick="agregarAlCarrito('Ají Amarillo Fresco')">Añadir al carrito</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-4 col-sm-6 product-item" data-category="Frutas">
+                <div class="card product-card h-100 p-3">
+                    <img src="imagen/palta gigante.avif" 
+                         class="card-img-top rounded" 
+                         alt="Palta Fuerte"
+                         onclick="verDetalles('Palta Fuerte Gigante', '$5.50 / unidad', 'Palta grande y mantecosa, de piel verde. Perfecta para guacamole.', this.src)">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Palta Fuerte Gigante</h5>
+                        <p class="card-text fw-bold text-success">$5.50 / unidad</p>
+                        <button class="btn btn-organic w-100" onclick="agregarAlCarrito('Palta Fuerte Gigante')">Añadir al carrito</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-4 col-sm-6 product-item" data-category="Otros">
+                <div class="card product-card h-100 p-3">
+                    <img src="imagen/cacao.jpg" 
+                         class="card-img-top rounded" 
+                         alt="Cacao"
+                         onclick="verDetalles('Cacao en Polvo Puro', '$9.00 / bolsa', 'Cacao orgánico de Junín, 100% puro. Ideal para postres y bebidas.', this.src)">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Cacao en Polvo Puro</h5>
+                        <p class="card-text fw-bold text-success">$9.00 / bolsa</p>
+                        <button class="btn btn-organic w-100" onclick="agregarAlCarrito('Cacao en Polvo Puro')">Añadir al carrito</button>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+    
+    <div class="modal fade" id="detalleProductoModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title" id="modalTitulo">Nombre del Producto</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <img id="modalImagen" src="" class="img-fluid rounded mb-3" style="max-height: 250px;">
+                    <h3 class="text-success fw-bold" id="modalPrecio">$0.00</h3>
+                    <p class="text-muted" id="modalDescripcion">Descripción aquí...</p>
+                </div>
+                <div class="modal-footer justify-content-center">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                    <button type="button" class="btn btn-organic" onclick="agregarAlCarrito(document.getElementById('modalTitulo').innerText); var myModal = bootstrap.Modal.getInstance(document.getElementById('detalleProductoModal')); myModal.hide();">¡Lo quiero!</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="modal fade" id="cestaModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title"><i class="bi bi-basket3-fill me-2"></i> Mi Cesta de Compra</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-0">
+                    <div id="cesta-modal-body">
+                        </div>
+                </div>
+                <div class="modal-footer d-block">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="m-0">Total:</h5>
+                        <h5 class="text-success fw-bold" id="cesta-total">$0.00</h5>
+                    </div>
+                    <button type="button" class="btn btn-organic w-100">Finalizar Compra</button>
+                    <button type="button" class="btn btn-outline-secondary w-100 mt-2" data-bs-dismiss="modal">Seguir Comprando</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
